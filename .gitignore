@@ -1,0 +1,11 @@
+node_modules
+.DS_Store
+dist
+*.local
+.env
+.nitro
+.tanstack
+.output
+.data
+# Original client photos (~700 MB, processed into uploads by scripts/process-images.ts)
+foto-origjinale/

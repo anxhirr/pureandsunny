@@ -1,0 +1,281 @@
+@import 'tailwindcss';
+@import '@fontsource-variable/manrope';
+@import '@fontsource/cormorant-garamond/400.css';
+@import '@fontsource/cormorant-garamond/500.css';
+@import '@fontsource/cormorant-garamond/400-italic.css';
+@import '@fontsource/cormorant-garamond/500-italic.css';
+
+@custom-variant dark (&:is(.dark *));
+
+/* ── Brand tokens (from the logo: warm graphite, dandelion grey, powder pink) ── */
+:root {
+  --paper: #f7f3ee;
+  --paper-2: #efe8e0;
+  --ink: #2b2424;
+  --ink-soft: #5e5555;
+  --ink-mute: #8a8080;
+  --seed: #dedada;
+  --line: #e4dcd4;
+  --blush: #d69bb0;
+  --blush-soft: #f3e1e7;
+  --blush-deep: #a85d79;
+  --sage: #a3ae96;
+  --success: #4f7a5a;
+  --danger: #b4443f;
+
+  /* shadcn semantic tokens */
+  --background: var(--paper);
+  --foreground: var(--ink);
+  --card: #fbf8f4;
+  --card-foreground: var(--ink);
+  --popover: #fbf8f4;
+  --popover-foreground: var(--ink);
+  --primary: var(--ink);
+  --primary-foreground: var(--paper);
+  --secondary: var(--paper-2);
+  --secondary-foreground: var(--ink);
+  --muted: var(--paper-2);
+  --muted-foreground: var(--ink-soft);
+  --accent: var(--blush-soft);
+  --accent-foreground: var(--ink);
+  --destructive: var(--danger);
+  --border: var(--line);
+  --input: #d9cfc6;
+  --ring: var(--blush);
+  --radius: 0.75rem;
+
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
+  --ease-drawer: cubic-bezier(0.32, 0.72, 0, 1);
+}
+
+@theme inline {
+  --font-sans: 'Manrope Variable', ui-sans-serif, system-ui, sans-serif;
+  --font-serif: 'Cormorant Garamond', ui-serif, Georgia, serif;
+
+  --color-paper: var(--paper);
+  --color-paper-2: var(--paper-2);
+  --color-ink: var(--ink);
+  --color-ink-soft: var(--ink-soft);
+  --color-ink-mute: var(--ink-mute);
+  --color-seed: var(--seed);
+  --color-line: var(--line);
+  --color-blush: var(--blush);
+  --color-blush-soft: var(--blush-soft);
+  --color-blush-deep: var(--blush-deep);
+  --color-sage: var(--sage);
+  --color-success: var(--success);
+
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+
+  --ease-out-strong: var(--ease-out);
+  --ease-drawer: var(--ease-drawer);
+
+  --animate-fade-up: fade-up 600ms var(--ease-out) both;
+  --animate-fade-in: fade-in 400ms var(--ease-out) both;
+}
+
+@keyframes fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+}
+@keyframes fade-in {
+  from {
+    opacity: 0;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  html {
+    -webkit-tap-highlight-color: transparent;
+    text-rendering: optimizeLegibility;
+    scroll-padding-top: 6rem;
+  }
+  body {
+    @apply bg-background text-foreground font-sans antialiased;
+    font-feature-settings: 'ss01', 'cv11';
+  }
+  h1,
+  h2,
+  h3,
+  .font-display {
+    font-family: var(--font-serif);
+    font-weight: 500;
+    letter-spacing: -0.01em;
+    line-height: 1.05;
+  }
+  ::selection {
+    background: var(--blush-soft);
+    color: var(--ink);
+  }
+  :focus-visible {
+    outline: 2px solid var(--blush-deep);
+    outline-offset: 3px;
+  }
+  button:not(:disabled),
+  [role='button']:not(:disabled) {
+    cursor: pointer;
+  }
+}
+
+/* Paper grain — very subtle, makes flat cream feel like stock. */
+.grain::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 60;
+  opacity: 0.035;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+.eyebrow {
+  @apply text-[0.7rem] font-semibold tracking-[0.22em] uppercase text-ink-soft;
+}
+
+.prose-ps {
+  @apply text-ink-soft leading-relaxed;
+}
+.prose-ps h2 {
+  @apply mt-10 mb-3 text-3xl text-ink;
+}
+.prose-ps h3 {
+  @apply mt-8 mb-2 text-2xl text-ink;
+}
+.prose-ps p {
+  @apply my-4;
+}
+.prose-ps ul {
+  @apply my-4 list-disc pl-5;
+}
+.prose-ps ol {
+  @apply my-4 list-decimal pl-5;
+}
+.prose-ps li {
+  @apply my-1;
+}
+.prose-ps a {
+  @apply text-blush-deep underline underline-offset-4;
+}
+.prose-ps strong {
+  @apply text-ink font-semibold;
+}
+
+/* Floating dandelion seeds */
+@keyframes seed-drift {
+  0% {
+    transform: translate3d(0, 0, 0) rotate(0deg);
+    opacity: 0;
+  }
+  10% {
+    opacity: var(--seed-opacity, 0.7);
+  }
+  90% {
+    opacity: var(--seed-opacity, 0.7);
+  }
+  100% {
+    transform: translate3d(var(--dx, 220px), var(--dy, -260px), 0) rotate(var(--rot, 40deg));
+    opacity: 0;
+  }
+}
+.seed {
+  animation: seed-drift var(--dur, 14s) linear var(--delay, 0s) infinite;
+  will-change: transform, opacity;
+}
+
+/* One-time reveal for images as they scroll into view */
+.reveal {
+  clip-path: inset(8% 8% 8% 8% round 1rem);
+  opacity: 0.001;
+  transform: scale(1.04);
+  transition:
+    clip-path 900ms var(--ease-out),
+    opacity 600ms var(--ease-out),
+    transform 1100ms var(--ease-out);
+}
+.reveal[data-shown='true'] {
+  clip-path: inset(0 0 0 0 round 0);
+  opacity: 1;
+  transform: none;
+}
+
+@keyframes bump {
+  0%,
+  100% {
+    transform: scale(1);
+  }
+  40% {
+    transform: scale(1.28);
+  }
+}
+.bump {
+  animation: bump 380ms var(--ease-out);
+}
+
+/* View transitions between product card and product page */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation-duration: 260ms;
+  animation-timing-function: var(--ease-out);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 120ms !important;
+    transition-property: opacity, color, background-color, border-color !important;
+    scroll-behavior: auto !important;
+  }
+  .seed {
+    display: none;
+  }
+  .reveal {
+    clip-path: none;
+    transform: none;
+  }
+}
+
+@media print {
+  .no-print {
+    display: none !important;
+  }
+  body {
+    background: white;
+  }
+}
+
+@keyframes draw {
+  to {
+    stroke-dashoffset: 0;
+  }
+}

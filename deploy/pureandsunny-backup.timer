@@ -1,0 +1,11 @@
+# /etc/systemd/system/pureandsunny-backup.timer
+[Unit]
+Description=Run the Pure & Sunny backup every night
+
+[Timer]
+OnCalendar=*-*-* 03:30:00
+RandomizedDelaySec=15m
+Persistent=true
+
+[Install]
+WantedBy=timers.target

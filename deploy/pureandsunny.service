@@ -1,0 +1,35 @@
+# /etc/systemd/system/pureandsunny.service
+[Unit]
+Description=Pure & Sunny web shop (Bun + TanStack Start + Hono)
+After=network-online.target postgresql.service
+Wants=network-online.target
+Requires=postgresql.service
+
+[Service]
+Type=simple
+User=pureandsunny
+Group=pureandsunny
+WorkingDirectory=/srv/pureandsunny
+EnvironmentFile=/etc/pureandsunny.env
+ExecStart=/usr/local/bin/bun .output/server/index.mjs
+Restart=always
+RestartSec=3
+TimeoutStopSec=10
+
+# Hardening
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ProtectHome=true
+ProtectKernelTunables=true
+ProtectKernelModules=true
+ProtectControlGroups=true
+RestrictSUIDSGID=true
+LockPersonality=true
+ReadWritePaths=/var/lib/pureandsunny
+CapabilityBoundingSet=
+AmbientCapabilities=
+MemoryMax=1G
+
+[Install]
+WantedBy=multi-user.target
