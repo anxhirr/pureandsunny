@@ -118,7 +118,7 @@ export function Header() {
         </nav>
 
         <Link to="/" aria-label="Pure & Sunny — kryefaqja" className="justify-self-center" onMouseEnter={() => hover(false)}>
-          <Logo className="w-[118px] md:w-[150px]" />
+          <Logo priority className="w-[118px] md:w-[150px]" />
         </Link>
 
         <div className="flex items-center justify-end gap-0.5" onMouseEnter={() => hover(false)}>

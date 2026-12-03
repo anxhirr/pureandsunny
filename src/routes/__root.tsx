@@ -31,7 +31,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
         '@type': 'Organization',
         name: 'Pure & Sunny',
         url: SITE_URL,
-        logo: `${SITE_URL}/brand/logo.svg`,
+        logo: `${SITE_URL}/brand/logo.png`,
         sameAs: ['https://www.instagram.com/pureandsunny/', 'https://www.instagram.com/pureandsunny.aromatherapy/', 'https://www.tiktok.com/@pureandsunny'],
       }),
     ],

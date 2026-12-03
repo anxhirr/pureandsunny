@@ -28,6 +28,14 @@ function seedSvg(size: number, radius: number) {
   </g></svg>`)
 }
 
+// Website logo: from the high-quality transparent master, trimmed, in the sizes the UI needs.
+const LOGO_SRC = path.join(root, 'logo/pure-and-sunny-rigjeneruar.png')
+const trimmed = await sharp(LOGO_SRC).trim({ threshold: 10 }).png().toBuffer()
+for (const w of [360, 720]) await sharp(trimmed).resize({ width: w }).webp({ quality: 92, alphaQuality: 100, effort: 6 }).toFile(pub(`brand/logo-${w}.webp`))
+await sharp(trimmed).resize({ width: 1200 }).png({ compressionLevel: 9, palette: false }).toFile(pub('brand/logo.png'))
+const tm = await sharp(trimmed).metadata()
+console.log(`Logo aspect ${tm.width}x${tm.height}`)
+
 const png = (size: number, radius = 14) => sharp(seedSvg(size, radius)).png().toBuffer()
 
 await Bun.write(pub('brand/icon-192.png'), await png(192))
@@ -76,8 +84,7 @@ const photos = Object.entries(manifest as Record<string, { id: string }>)
   .sort(([a], [b]) => a.localeCompare(b))
 const heroId = photos[237 - 1]![1].id
 const hero = await sharp(path.join(root, `.data/uploads/${heroId}/1440.webp`)).resize(600, 630, { fit: 'cover' }).toBuffer()
-const logo = await sharp(pub('brand/logo.svg'), { density: 600 })
-  .resize(460).png().toBuffer()
+const logo = await sharp(trimmed).resize(460).png().toBuffer()
 const logoMeta = await sharp(logo).metadata()
 await sharp({ create: { width: 1200, height: 630, channels: 3, background: PAPER } })
   .composite([

@@ -94,7 +94,7 @@ function OrderDetail() {
     >
       {/* Printable invoice header (only visible on paper) */}
       <div className="mb-6 hidden print:block">
-        <img src="/brand/logo.svg" alt="" className="w-40" />
+        <img src="/brand/logo.png" alt="" className="w-40" />
         <p className="mt-2 text-xs">
           {b?.legalName} {b?.nipt && `· NIPT ${b.nipt}`} {b?.address && `· ${b.address}, ${b.city}`} · {b?.phone}
         </p>
