@@ -18,7 +18,8 @@ curl -fsSL https://bun.sh/install | BUN_INSTALL=/usr/local bash   # → /usr/loc
 
 ufw allow OpenSSH && ufw allow 'Nginx Full' && ufw enable
 
-useradd --system --create-home --home-dir /srv/pureandsunny --shell /bin/bash pureandsunny
+useradd --system --create-home --home-dir /home/pureandsunny --shell /bin/bash pureandsunny
+mkdir -p /var/www/pureandsunny && chown pureandsunny: /var/www/pureandsunny
 mkdir -p /var/lib/pureandsunny/uploads /var/backups/pureandsunny
 chown -R pureandsunny: /var/lib/pureandsunny /var/backups/pureandsunny
 chmod 755 /var/lib/pureandsunny /var/lib/pureandsunny/uploads   # nginx duhet t'i lexojë fotot
@@ -58,8 +59,8 @@ PORT=3000
 
 ```bash
 sudo -iu pureandsunny
-git clone <repo-url> /srv/pureandsunny   # ose rsync nga kompjuteri yt
-cd /srv/pureandsunny
+git clone <repo-url> /var/www/pureandsunny   # ose rsync nga kompjuteri yt
+cd /var/www/pureandsunny
 set -a; source /etc/pureandsunny.env; set +a
 bun install --frozen-lockfile
 bun run build
@@ -92,13 +93,13 @@ rm /tmp/ps.dump
 ## 4. systemd + nginx + TLS
 
 ```bash
-cp /srv/pureandsunny/deploy/pureandsunny.service /etc/systemd/system/
-cp /srv/pureandsunny/deploy/pureandsunny-backup.{service,timer} /etc/systemd/system/
+cp /var/www/pureandsunny/deploy/pureandsunny.service /etc/systemd/system/
+cp /var/www/pureandsunny/deploy/pureandsunny-backup.{service,timer} /etc/systemd/system/
 systemctl daemon-reload
 systemctl enable --now pureandsunny pureandsunny-backup.timer
 
-cp /srv/pureandsunny/deploy/proxy.conf /etc/nginx/snippets/pureandsunny-proxy.conf
-cp /srv/pureandsunny/deploy/nginx.conf /etc/nginx/sites-available/pureandsunny
+cp /var/www/pureandsunny/deploy/proxy.conf /etc/nginx/snippets/pureandsunny-proxy.conf
+cp /var/www/pureandsunny/deploy/nginx.conf /etc/nginx/sites-available/pureandsunny
 ln -s /etc/nginx/sites-available/pureandsunny /etc/nginx/sites-enabled/
 rm -f /etc/nginx/sites-enabled/default
 ```
@@ -118,7 +119,7 @@ Certbot e rinovon vetë certifikatën (timer `certbot.timer`).
 
 ```bash
 sudo -iu pureandsunny
-cd /srv/pureandsunny && ./deploy/deploy.sh
+cd /var/www/pureandsunny && ./deploy/deploy.sh
 ```
 
 Ky script bën: `git pull` → `bun install` → `build` → migrimet → restart → health check.
@@ -129,7 +130,7 @@ Ky script bën: `git pull` → `bun install` → `build` → migrimet → restar
 |---|---|
 | Log-et e app-it | `journalctl -u pureandsunny -f` |
 | Statusi | `systemctl status pureandsunny` |
-| Backup manual | `sudo -u pureandsunny /srv/pureandsunny/deploy/backup.sh` |
+| Backup manual | `sudo -u pureandsunny /var/www/pureandsunny/deploy/backup.sh` |
 | Backup-et | `/var/backups/pureandsunny/db/*.dump` (14 ditë) |
 | Rikthim nga backup | `pg_restore --clean --if-exists --no-owner -d "$DATABASE_URL" FILE.dump` |
 

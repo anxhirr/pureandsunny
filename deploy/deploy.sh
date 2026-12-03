@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # Pulls the latest code, builds, migrates and restarts. Run on the server as the
-# pureandsunny user from /srv/pureandsunny:   ./deploy/deploy.sh
+# pureandsunny user from /var/www/pureandsunny:   ./deploy/deploy.sh
 set -euo pipefail
 cd "$(dirname "$0")/.."
 set -a; source /etc/pureandsunny.env; set +a
